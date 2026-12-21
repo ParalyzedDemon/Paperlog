@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenBookly — Full Unlocked Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="flex between" style="margin-bottom: 1.5rem;">
+    <h1>📚 Paperlog</h1>
+    <div class="flex">
+      <button class="secondary" id="goalBtn">Set Daily Goal</button>
+      <button class="secondary" id="exportBtn">Export</button>
+      <button class="secondary" id="importBtn">Import</button>
+      <input type="file" id="importFile" hidden accept=".json" />
+    </div>
+  </header>
+
+  <section class="grid" style="margin-bottom: 1.5rem;">
+    <div class="card">
+      <div class="stat-label">Current Streak</div>
+      <div class="stat-val" id="streakStat">0 days 🔥</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Avg Reading Speed</div>
+      <div class="stat-val" id="speedStat">0 pg/hr</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Today's Goal (<span id="goalTargetLabel">30</span> pgs)</div>
+      <div class="stat-val" id="todayGoalStat">0 / 30</div>
+      <div class="progress-bar"><div class="progress-fill" id="goalBar"></div></div>
+    </div>
+</section>
+
+  <section class="grid" style="margin-bottom: 1.5rem;">
+    <div class="card">
+      <h3>⏱️ Sleep-Proof Reading Timer</h3>
+      <select id="activeBookSelect" style="width: 100%; margin-bottom: 0.5rem;"></select>
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="flex">
+        <button id="startBtn">Start</button>
+        <button class="secondary" id="finishBtn">Finish &amp; Log</button>
+        <button class="danger" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>➕ Add Unlimited Books</h3>
+      <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+        <input id="bookTitle" placeholder="Book Title" />
+        <input id="bookAuthor" placeholder="Author" />
+        <input id="bookPages" type="number" placeholder="Total Pages" />
+        <button id="addBookBtn">Add to Library</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom: 1.5rem;">
+    <h3>📖 Library &amp; Calendar Finish Dates</h3>
+    <div id="libraryList"></div>
+  </section>
+
+<section class="grid">
+    <div class="card">
+      <h3>📊 Pages Read (Last 7 Days)</h3>
+      <canvas id="pagesChart" width="600" height="180"></canvas>
+    </div>
+    <div class="card">
+      <h3>💬 Recent Quotes &amp; Notes</h3>
+      <div id="quotesList"></div>
+    </div>
+  </section>
+
+<script src="app.js"></script>
+</body>
+</html>
